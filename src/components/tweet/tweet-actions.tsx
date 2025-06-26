@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import { doc, getDoc } from 'firebase/firestore';
 import { Popover } from '@headlessui/react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -157,7 +157,7 @@ export function TweetActions({
       >
         <ActionModal
           title='Delete Tweet?'
-          description={`This can’t be undone and it will be removed from ${
+          description={`This can't be undone and it will be removed from ${
             isInAdminControl ? `@${username}'s` : 'your'
           } profile, the timeline of any accounts that follow ${
             isInAdminControl ? `@${username}` : 'you'

@@ -1,3 +1,4 @@
+'use client';
 import { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 
@@ -48,8 +49,11 @@ export function WindowContextProvider({
 export function useWindow(): WindowContext {
   const context = useContext(WindowContext);
 
-  if (!context)
-    throw new Error('useWindow must be used within an WindowContextProvider');
+  return {
+    isMobile: false
+  };
+  // if (!context)
+  //   throw new Error('useWindow must be used within an WindowContextProvider');
 
-  return context;
+  return context as WindowContext;
 }

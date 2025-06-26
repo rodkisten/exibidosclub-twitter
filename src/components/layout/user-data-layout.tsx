@@ -1,4 +1,4 @@
-import { useRouter } from 'next/router';
+import { useRouter, useParams } from 'next/navigation';
 import { query, where, limit } from 'firebase/firestore';
 import { UserContextProvider } from '@lib/context/user-context';
 import { useCollection } from '@lib/hooks/useCollection';
@@ -10,11 +10,10 @@ import { UserHeader } from '@components/user/user-header';
 import type { LayoutProps } from './common-layout';
 
 export function UserDataLayout({ children }: LayoutProps): JSX.Element {
-  const {
-    query: { id },
-    back
-  } = useRouter();
+  const { id } = useParams();
+  const { back } = useRouter();
 
+  console.log(id);
   const { data, loading } = useCollection(
     query(usersCollection, where('username', '==', id), limit(1)),
     { allowNull: true }

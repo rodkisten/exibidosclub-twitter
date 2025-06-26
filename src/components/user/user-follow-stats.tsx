@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import { NumberStats } from '@components/tweet/number-stats';
 import type { User } from '@lib/types/user';
 
@@ -56,16 +56,16 @@ export function UserFollowStats({
                  dark:[&>a>div]:text-dark-primary'
     >
       {allStats.map(([title, link, move, stats], index) => (
-        <Link href={link} key={title}>
-          <a
-            className='hover-animation mt-0.5 mb-[3px] flex h-4 items-center gap-1 border-b 
-                       border-b-transparent outline-none hover:border-b-light-primary 
-                       focus-visible:border-b-light-primary dark:hover:border-b-dark-primary
-                       dark:focus-visible:border-b-dark-primary'
-          >
-            <NumberStats move={move} stats={stats} alwaysShowStats />
-            <p>{index === 1 && stats > 1 ? `${title}s` : title}</p>
-          </a>
+        <Link
+          href={link}
+          key={title}
+          className='hover-animation mt-0.5 mb-[3px] flex h-4 items-center gap-1 border-b 
+                     border-b-transparent outline-none hover:border-b-light-primary 
+                     focus-visible:border-b-light-primary dark:hover:border-b-dark-primary
+                     dark:focus-visible:border-b-dark-primary'
+        >
+          <NumberStats move={move} stats={stats} alwaysShowStats />
+          <p>{index === 1 && stats > 1 ? `${title}s` : title}</p>
         </Link>
       ))}
     </div>
