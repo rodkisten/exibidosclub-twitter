@@ -1,11 +1,8 @@
 import { AUTH } from '@lib/api/auth';
-import type { NextApiRequest, NextApiResponse } from 'next';
 import type { AvailablePlaces } from '@lib/types/available';
+import { NextResponse } from 'next/server';
 
-export default async function availableEndpoint(
-  _req: NextApiRequest,
-  res: NextApiResponse<AvailablePlaces>
-): Promise<void> {
+export async function GET() {
   const response = await fetch(
     'https://api.twitter.com/1.1/trends/available.json',
     AUTH
@@ -13,5 +10,5 @@ export default async function availableEndpoint(
 
   const data = (await response.json()) as AvailablePlaces;
 
-  res.status(response.status).json(data);
+  return NextResponse.json(data, { status: response.status });
 }

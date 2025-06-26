@@ -1,3 +1,4 @@
+'use client';
 import { doc, query, where } from 'firebase/firestore';
 import { AnimatePresence } from 'framer-motion';
 import { useUser } from '@lib/context/user-context';
@@ -12,9 +13,8 @@ import { UserHomeLayout } from '@components/layout/user-home-layout';
 import { StatsEmpty } from '@components/tweet/stats-empty';
 import { Loading } from '@components/ui/loading';
 import { Tweet } from '@components/tweet/tweet';
-import type { ReactElement, ReactNode } from 'react';
 
-export default function UserTweets(): JSX.Element {
+export default function UserTweets() {
   const { user } = useUser();
 
   const { id, username, pinnedTweet } = user ?? {};
@@ -49,36 +49,38 @@ export default function UserTweets(): JSX.Element {
   const mergedTweets = mergeData(true, ownerTweets, peopleTweets);
 
   return (
-    <section>
-      {ownerLoading || peopleLoading ? (
-        <Loading className='mt-5' />
-      ) : !mergedTweets ? (
-        <StatsEmpty
-          title={`@${username as string} hasn't tweeted`}
-          description='When they do, their Tweets will show up here.'
-        />
-      ) : (
-        <AnimatePresence mode='popLayout'>
-          {pinnedData && (
-            <Tweet pinned {...pinnedData} key={`pinned-${pinnedData.id}`} />
-          )}
-          {mergedTweets.map((tweet) => (
-            <Tweet {...tweet} profile={user} key={tweet.id} />
-          ))}
-        </AnimatePresence>
-      )}
-    </section>
+    <ProtectedLayout>
+      <MainLayout>
+        <UserLayout>
+          <UserDataLayout>
+            <UserHomeLayout>
+              <section>
+                {ownerLoading || peopleLoading ? (
+                  <Loading className='mt-5' />
+                ) : !mergedTweets ? (
+                  <StatsEmpty
+                    title={`@${username as string} hasn't tweeted`}
+                    description='When they do, their Tweets will show up here.'
+                  />
+                ) : (
+                  <AnimatePresence mode='popLayout'>
+                    {pinnedData && (
+                      <Tweet
+                        pinned
+                        {...pinnedData}
+                        key={`pinned-${pinnedData.id}`}
+                      />
+                    )}
+                    {mergedTweets.map((tweet) => (
+                      <Tweet {...tweet} profile={user} key={tweet.id} />
+                    ))}
+                  </AnimatePresence>
+                )}
+              </section>
+            </UserHomeLayout>
+          </UserDataLayout>
+        </UserLayout>
+      </MainLayout>
+    </ProtectedLayout>
   );
 }
-
-UserTweets.getLayout = (page: ReactElement): ReactNode => (
-  <ProtectedLayout>
-    <MainLayout>
-      <UserLayout>
-        <UserDataLayout>
-          <UserHomeLayout>{page}</UserHomeLayout>
-        </UserDataLayout>
-      </UserLayout>
-    </MainLayout>
-  </ProtectedLayout>
-);

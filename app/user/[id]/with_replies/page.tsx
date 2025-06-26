@@ -1,3 +1,4 @@
+'use client';
 import { AnimatePresence } from 'framer-motion';
 import { doc, query, where, orderBy } from 'firebase/firestore';
 import { useCollection } from '@lib/hooks/useCollection';
@@ -13,9 +14,8 @@ import { Tweet } from '@components/tweet/tweet';
 import { Loading } from '@components/ui/loading';
 import { StatsEmpty } from '@components/tweet/stats-empty';
 import { TweetWithParent } from '@components/tweet/tweet-with-parent';
-import type { ReactElement, ReactNode } from 'react';
 
-export default function UserWithReplies(): JSX.Element {
+export default function UserWithReplies() {
   const { user } = useUser();
 
   const { id, name, username, pinnedTweet } = user ?? {};
@@ -39,39 +39,41 @@ export default function UserWithReplies(): JSX.Element {
   );
 
   return (
-    <section>
-      <SEO
-        title={`Tweets with replies by ${name as string} (@${
-          username as string
-        }) / Twitter`}
-      />
-      {loading ? (
-        <Loading className='mt-5' />
-      ) : !data ? (
-        <StatsEmpty
-          title={`@${username as string} hasn't tweeted`}
-          description='When they do, their Tweets will show up here.'
-        />
-      ) : (
-        <AnimatePresence mode='popLayout'>
-          {pinnedData && (
-            <Tweet pinned {...pinnedData} key={`pinned-${pinnedData.id}`} />
-          )}
-          <TweetWithParent data={data} />
-        </AnimatePresence>
-      )}
-    </section>
+    <ProtectedLayout>
+      <MainLayout>
+        <UserLayout>
+          <UserDataLayout>
+            <UserHomeLayout>
+              <section>
+                <SEO
+                  title={`Tweets with replies by ${name as string} (@${
+                    username as string
+                  }) / Twitter`}
+                />
+                {loading ? (
+                  <Loading className='mt-5' />
+                ) : !data ? (
+                  <StatsEmpty
+                    title={`@${username as string} hasn't tweeted`}
+                    description='When they do, their Tweets will show up here.'
+                  />
+                ) : (
+                  <AnimatePresence mode='popLayout'>
+                    {pinnedData && (
+                      <Tweet
+                        pinned
+                        {...pinnedData}
+                        key={`pinned-${pinnedData.id}`}
+                      />
+                    )}
+                    <TweetWithParent data={data} />
+                  </AnimatePresence>
+                )}
+              </section>
+            </UserHomeLayout>
+          </UserDataLayout>
+        </UserLayout>
+      </MainLayout>
+    </ProtectedLayout>
   );
 }
-
-UserWithReplies.getLayout = (page: ReactElement): ReactNode => (
-  <ProtectedLayout>
-    <MainLayout>
-      <UserLayout>
-        <UserDataLayout>
-          <UserHomeLayout>{page}</UserHomeLayout>
-        </UserDataLayout>
-      </UserLayout>
-    </MainLayout>
-  </ProtectedLayout>
-);

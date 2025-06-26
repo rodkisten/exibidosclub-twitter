@@ -1,4 +1,5 @@
-import { useRouter } from 'next/router';
+'use client';
+import { usePathname } from 'next/navigation';
 import Head from 'next/head';
 import { siteURL } from '@lib/env';
 
@@ -13,7 +14,7 @@ export function SEO({
   image,
   description
 }: MainLayoutProps): JSX.Element {
-  const { asPath } = useRouter();
+  const asPath = usePathname();
 
   return (
     <Head>

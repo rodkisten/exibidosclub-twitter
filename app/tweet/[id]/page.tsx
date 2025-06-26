@@ -1,5 +1,6 @@
+'use client';
 import { useRef } from 'react';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import { AnimatePresence } from 'framer-motion';
 import { doc, query, where, orderBy } from 'firebase/firestore';
 import { tweetsCollection } from '@lib/firebase/collections';
@@ -16,16 +17,13 @@ import { SEO } from '@components/common/seo';
 import { Loading } from '@components/ui/loading';
 import { Error } from '@components/ui/error';
 import { ViewParentTweet } from '@components/view/view-parent-tweet';
-import type { ReactElement, ReactNode } from 'react';
 
-export default function TweetId(): JSX.Element {
-  const {
-    query: { id },
-    back
-  } = useRouter();
+export default function TweetId({ params }: { params: { id: string } }) {
+  const router = useRouter();
+  const id = params.id;
 
   const { data: tweetData, loading: tweetLoading } = useDocument(
-    doc(tweetsCollection, id as string),
+    doc(tweetsCollection, id),
     { includeUser: true, allowNull: true }
   );
 
@@ -41,7 +39,6 @@ export default function TweetId(): JSX.Element {
   );
 
   const { text, images } = tweetData ?? {};
-
   const imagesLength = images?.length ?? 0;
   const parentId = tweetData?.parent?.id;
 
@@ -52,51 +49,49 @@ export default function TweetId(): JSX.Element {
     : null;
 
   return (
-    <MainContainer className='!pb-[1280px]'>
-      <MainHeader
-        useActionButton
-        title={parentId ? 'Thread' : 'Tweet'}
-        action={back}
-      />
-      <section>
-        {tweetLoading ? (
-          <Loading className='mt-5' />
-        ) : !tweetData ? (
-          <>
-            <SEO title='Tweet not found / Twitter' />
-            <Error message='Tweet not found' />
-          </>
-        ) : (
-          <>
-            {pageTitle && <SEO title={pageTitle} />}
-            {parentId && (
-              <ViewParentTweet
-                parentId={parentId}
-                viewTweetRef={viewTweetRef}
-              />
-            )}
-            <ViewTweet viewTweetRef={viewTweetRef} {...tweetData} />
-            {tweetData &&
-              (repliesLoading ? (
+    <ProtectedLayout>
+      <MainLayout>
+        <HomeLayout>
+          <MainContainer className='!pb-[1280px]'>
+            <MainHeader
+              useActionButton
+              title={parentId ? 'Thread' : 'Tweet'}
+              action={router.back}
+            />
+            <section>
+              {tweetLoading ? (
                 <Loading className='mt-5' />
+              ) : !tweetData ? (
+                <>
+                  <SEO title='Tweet not found / Twitter' />
+                  <Error message='Tweet not found' />
+                </>
               ) : (
-                <AnimatePresence mode='popLayout'>
-                  {repliesData?.map((tweet) => (
-                    <Tweet {...tweet} key={tweet.id} />
-                  ))}
-                </AnimatePresence>
-              ))}
-          </>
-        )}
-      </section>
-    </MainContainer>
+                <>
+                  {pageTitle && <SEO title={pageTitle} />}
+                  {parentId && (
+                    <ViewParentTweet
+                      parentId={parentId}
+                      viewTweetRef={viewTweetRef}
+                    />
+                  )}
+                  <ViewTweet viewTweetRef={viewTweetRef} {...tweetData} />
+                  {tweetData &&
+                    (repliesLoading ? (
+                      <Loading className='mt-5' />
+                    ) : (
+                      <AnimatePresence mode='popLayout'>
+                        {repliesData?.map((tweet) => (
+                          <Tweet {...tweet} key={tweet.id} />
+                        ))}
+                      </AnimatePresence>
+                    ))}
+                </>
+              )}
+            </section>
+          </MainContainer>
+        </HomeLayout>
+      </MainLayout>
+    </ProtectedLayout>
   );
 }
-
-TweetId.getLayout = (page: ReactElement): ReactNode => (
-  <ProtectedLayout>
-    <MainLayout>
-      <HomeLayout>{page}</HomeLayout>
-    </MainLayout>
-  </ProtectedLayout>
-);

@@ -1,5 +1,5 @@
+'use client';
 /* eslint-disable react-hooks/exhaustive-deps */
-
 import { useState, useEffect, createContext, useContext } from 'react';
 import { updateUserTheme } from '@lib/firebase/utils';
 import { useAuth } from './auth-context';

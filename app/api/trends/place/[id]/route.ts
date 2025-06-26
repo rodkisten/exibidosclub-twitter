@@ -1,22 +1,19 @@
 import { AUTH } from '@lib/api/auth';
-import type { NextApiRequest, NextApiResponse } from 'next';
 import type {
   TrendsData,
   ErrorResponse,
   TrendsResponse,
   FilteredTrends
 } from '@lib/types/place';
+import { NextResponse } from 'next/server';
 
-type PlaceIdEndpointQuery = {
-  id: string;
-  limit?: string;
-};
-
-export default async function placeIdEndpoint(
-  req: NextApiRequest,
-  res: NextApiResponse<TrendsResponse | ErrorResponse>
-): Promise<void> {
-  const { id, limit } = req.query as PlaceIdEndpointQuery;
+export async function GET(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
+  const { searchParams } = new URL(request.url);
+  const id = params.id;
+  const limit = searchParams.get('limit');
 
   const response = await fetch(
     `https://api.twitter.com/1.1/trends/place.json?id=${id}`,
@@ -53,5 +50,5 @@ export default async function placeIdEndpoint(
     ? { ...data, trends: formattedTrends }
     : null;
 
-  res.status(response.status).json(formattedData ?? data);
+  return NextResponse.json(formattedData ?? data, { status: response.status });
 }
