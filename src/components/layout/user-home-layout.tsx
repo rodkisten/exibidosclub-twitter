@@ -1,4 +1,5 @@
-import { useRouter, useParams } from 'next/navigation';
+'use client';
+import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useAuth } from '@lib/context/auth-context';
 import { useUser } from '@lib/context/user-context';
@@ -20,7 +21,6 @@ import type { LayoutProps } from './common-layout';
 export function UserHomeLayout({ children }: LayoutProps): JSX.Element {
   const { user, isAdmin } = useAuth();
   const { user: userData, loading } = useUser();
-
   const { id } = useParams();
 
   const coverData = userData?.coverPhotoURL
@@ -32,15 +32,12 @@ export function UserHomeLayout({ children }: LayoutProps): JSX.Element {
     : null;
 
   const { id: userId } = user ?? {};
-
   const isOwner = userData?.id === userId;
 
   return (
     <>
       {userData && (
-        <SEO
-          title={`${`${userData.name} (@${userData.username})`} / Twitter`}
-        />
+        <SEO title={`${userData.name} (@${userData.username}) / Twitter`} />
       )}
       <motion.section {...variants} exit={undefined}>
         {loading ? (
@@ -72,11 +69,7 @@ export function UserHomeLayout({ children }: LayoutProps): JSX.Element {
                 ) : (
                   <div className='flex gap-2 self-start'>
                     <UserShare username={userData.username} />
-                    <Button
-                      className='dark-bg-tab group relative cursor-not-allowed border border-light-line-reply p-2
-                                 hover:bg-light-primary/10 active:bg-light-primary/20 dark:border-light-secondary 
-                                 dark:hover:bg-dark-primary/10 dark:active:bg-dark-primary/20'
-                    >
+                    <Button className='dark-bg-tab group relative cursor-not-allowed border border-light-line-reply p-2 hover:bg-light-primary/10 active:bg-light-primary/20 dark:border-light-secondary dark:hover:bg-dark-primary/10 dark:active:bg-dark-primary/20'>
                       <HeroIcon className='h-5 w-5' iconName='EnvelopeIcon' />
                       <ToolTip tip='Message' />
                     </Button>

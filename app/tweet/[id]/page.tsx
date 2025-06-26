@@ -1,6 +1,6 @@
 'use client';
 import { useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 import { AnimatePresence } from 'framer-motion';
 import { doc, query, where, orderBy } from 'firebase/firestore';
 import { tweetsCollection } from '@lib/firebase/collections';
@@ -20,10 +20,10 @@ import { ViewParentTweet } from '@components/view/view-parent-tweet';
 
 export default function TweetId({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const id = params.id;
+  const { id } = useParams();
 
   const { data: tweetData, loading: tweetLoading } = useDocument(
-    doc(tweetsCollection, id),
+    doc(tweetsCollection, id as string),
     { includeUser: true, allowNull: true }
   );
 

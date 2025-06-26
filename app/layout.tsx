@@ -1,6 +1,7 @@
 import '@styles/globals.scss';
 import { AuthContextProvider } from '@lib/context/auth-context';
 import { ThemeContextProvider } from '@lib/context/theme-context';
+import { SocketContextProvider } from '@lib/context/web-socket-context';
 import { AppHead } from '@components/common/app-head';
 import type { ReactNode } from 'react';
 
@@ -12,13 +13,15 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang='en'>
+    <html lang='en' suppressHydrationWarning>
       <head>
         <AppHead />
       </head>
       <body>
         <AuthContextProvider>
-          <ThemeContextProvider>{children}</ThemeContextProvider>
+          <SocketContextProvider>
+            <ThemeContextProvider>{children}</ThemeContextProvider>
+          </SocketContextProvider>
         </AuthContextProvider>
       </body>
     </html>

@@ -12,7 +12,7 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        'twitter-chirp': ['TwitterChirp', 'sans-serif'],
+        'twitter-chirp': ['Inter', 'sans-serif'],
         'twitter-chirp-extended': ['TwitterChirpExtendedHeavy', 'sans-serif']
       },
       // prettier-ignore

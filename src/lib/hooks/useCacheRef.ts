@@ -1,3 +1,4 @@
+'use client';
 import { useState, useEffect } from 'react';
 import { refEqual } from 'firebase/firestore';
 import type { DocumentReference } from 'firebase/firestore';

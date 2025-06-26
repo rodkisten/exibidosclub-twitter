@@ -50,37 +50,39 @@ export default function UserTweets() {
 
   return (
     <ProtectedLayout>
-      <MainLayout>
-        <UserLayout>
-          <UserDataLayout>
-            <UserHomeLayout>
-              <section>
-                {ownerLoading || peopleLoading ? (
-                  <Loading className='mt-5' />
-                ) : !mergedTweets ? (
-                  <StatsEmpty
-                    title={`@${username as string} hasn't tweeted`}
-                    description='When they do, their Tweets will show up here.'
-                  />
-                ) : (
-                  <AnimatePresence mode='popLayout'>
-                    {pinnedData && (
-                      <Tweet
-                        pinned
-                        {...pinnedData}
-                        key={`pinned-${pinnedData.id}`}
-                      />
-                    )}
-                    {mergedTweets.map((tweet) => (
-                      <Tweet {...tweet} profile={user} key={tweet.id} />
-                    ))}
-                  </AnimatePresence>
-                )}
-              </section>
-            </UserHomeLayout>
-          </UserDataLayout>
-        </UserLayout>
-      </MainLayout>
+      <UserDataLayout>
+        <MainLayout>
+          <UserLayout>
+            <UserDataLayout>
+              <UserHomeLayout>
+                <section>
+                  {ownerLoading || peopleLoading ? (
+                    <Loading className='mt-5' />
+                  ) : !mergedTweets ? (
+                    <StatsEmpty
+                      title={`@${username as string} hasn't tweeted`}
+                      description='When they do, their Tweets will show up here.'
+                    />
+                  ) : (
+                    <AnimatePresence mode='popLayout'>
+                      {pinnedData && (
+                        <Tweet
+                          pinned
+                          {...pinnedData}
+                          key={`pinned-${pinnedData.id}`}
+                        />
+                      )}
+                      {mergedTweets.map((tweet) => (
+                        <Tweet {...tweet} profile={user} key={tweet.id} />
+                      ))}
+                    </AnimatePresence>
+                  )}
+                </section>
+              </UserHomeLayout>
+            </UserDataLayout>
+          </UserLayout>
+        </MainLayout>
+      </UserDataLayout>
     </ProtectedLayout>
   );
 }
