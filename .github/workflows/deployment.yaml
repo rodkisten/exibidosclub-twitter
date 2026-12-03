@@ -28,6 +28,7 @@ jobs:
     with:
       scope: ${{ inputs.scope || 'diff' }}
       mode: ${{ inputs.mode || 'fix' }}
+      install-args: --legacy-peer-deps
     secrets: inherit
 
   eslint:
